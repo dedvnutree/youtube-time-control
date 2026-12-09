@@ -129,6 +129,7 @@
     root.innerHTML = `
       <div class="limit-screen">
         <section class="message" aria-labelledby="heading">
+          <span class="screen-icon" aria-hidden="true"></span>
           <p class="product">YouTube Time Control</p>
           <h1 id="heading">Time limit reached</h1>
           <p id="window-caption"></p>
