@@ -11,7 +11,7 @@
     "*://*.youtube.com/*"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/background.js"
   },
   "content_scripts": [
     {
@@ -19,9 +19,9 @@
         "*://*.youtube.com/*"
       ],
       "js": [
-        "format-time.js",
-        "overlay-styles.js",
-        "content.js"
+        "src/format-time.js",
+        "src/overlay-styles.js",
+        "src/content.js"
       ],
       "run_at": "document_start",
       "all_frames": false
