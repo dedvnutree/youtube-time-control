@@ -1,27 +1,31 @@
 # YouTube Time Control
 
-Расширение для Chrome, которое считает время воспроизведения YouTube и помогает придерживаться лимита. Идея вдохновлена [расширением YouTube Limiter для Firefox](https://addons.mozilla.org/en-US/firefox/addon/limiter-youtube/) от SkySlicer500.
+YouTube Time Control is a Chrome extension that limits how much time you spend watching YouTube.
 
-## Локальная установка
+Say you want to watch YouTube for no more than **20 minutes in any hour**. The extension adds up your watch time over the past hour and blocks playback when you’ve used your 20 minutes. As earlier viewing falls outside that hour, you get that time back.
 
-Скачайте ZIP со страницы репозитория и распакуйте его или клонируйте репозиторий командой ниже. Сборка и установка зависимостей не нужны.
+## Local installation
+
+Download and extract the ZIP from this repository, or clone it. Chrome loads the files directly.
 
 ```sh
 git clone https://github.com/dedvnutree/youtube-time-control.git
 ```
 
-1. Откройте в настольном Google Chrome 120 или новее страницу `chrome://extensions`.
-2. Включите **Режим разработчика** и нажмите **Загрузить распакованное расширение**.
-3. Выберите папку проекта с файлом `manifest.json`.
-4. Обновите открытые вкладки YouTube и YouTube Music. Панель YouTube Time Control доступна через значок пазла.
+1. Open `chrome://extensions` in desktop Chrome 120 or later.
+2. Turn on **Developer mode** and click **Load unpacked**.
+3. Select the project folder containing `manifest.json`.
+4. Refresh any open YouTube and YouTube Music tabs. Open YouTube Time Control from the **Extensions** menu in the toolbar.
 
-Если расширение уже установлено из этой папки, нажмите **Обновить** у его карточки и перезагрузите вкладки YouTube.
+If you already installed the extension from this folder, click **Reload** on its card and refresh your YouTube tabs.
 
-## Настройки
+## Settings
 
-- **Watch limit** — допустимое время воспроизведения. **Tracking window** — скользящий период, за который оно считается. По умолчанию это 1 час за последние 24 часа.
-- **Track YouTube Music** включает `music.youtube.com` в учёт и блокировку. При выключении уже записанное время остаётся в истории.
-- **Playback statistics** показывает время с начала текущего дня, недели, месяца и года по местному времени. Неделя начинается в понедельник. Одновременное воспроизведение в нескольких вкладках считается один раз.
-- **Clear history** обнуляет историю для лимита и все четыре счётчика. Данные хранятся в локальном профиле Chrome.
+- **Watch limit** and **Tracking window** set how much playback is allowed and how far back it counts. The default is 1 hour over the past 24 hours.
+- **Track YouTube Music** includes `music.youtube.com` in tracking and blocking. Turning it off keeps any playback already recorded.
+- **Playback statistics** shows totals for today, this week, this month, and this year in your local time. Weeks start on Monday. Simultaneous playback across tabs counts once.
+- **Clear history** resets the playback history used for the limit and all four statistics. Data is stored locally in your Chrome profile.
 
-Для быстрой проверки выставьте лимит на минуту, включите **Block playback at the limit** и запустите видео. По истечении минуты расширение поставит его на паузу и покажет, когда снова появится доступное время.
+## Inspiration
+
+Inspired by SkySlicer500’s [YouTube Limiter for Firefox](https://addons.mozilla.org/en-US/firefox/addon/limiter-youtube/).
