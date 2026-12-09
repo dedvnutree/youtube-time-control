@@ -7,7 +7,7 @@
 Скачайте ZIP со страницы репозитория и распакуйте его или клонируйте репозиторий командой ниже. Сборка и установка зависимостей не нужны.
 
 ```sh
-git clone https://github.com/dedvnutree/YoutubeTimeControl.git
+git clone https://github.com/dedvnutree/youtube-time-control.git
 ```
 
 1. Откройте в настольном Google Chrome 120 или новее страницу `chrome://extensions`.
