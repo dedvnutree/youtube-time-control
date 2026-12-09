@@ -56,7 +56,7 @@ button { cursor: pointer; }
 .summary {
   border: 1px solid #40292e;
   border-radius: 16px;
-  padding: 9px 11px 8px;
+  padding: 8px 11px 7px;
   background: radial-gradient(ellipse at 82% 0%, #402026, transparent 68%), var(--surface);
 }
 .summary-line {
@@ -87,7 +87,7 @@ progress {
   display: block;
   width: 100%;
   height: 5px;
-  margin: 9px 0 5px;
+  margin: 8px 0 5px;
   appearance: none;
   border: 0;
   border-radius: 99px;
@@ -105,10 +105,13 @@ progress::-webkit-progress-value {
   border-radius: 14px;
   background: var(--surface);
 }
-.settings-card form, .preferences { padding: 7px 10px; }
-.settings-card form { border-bottom: 1px solid var(--border); }
+.settings-card form, .preferences { padding-inline: 10px; }
+.settings-card form {
+  padding-block: 9px;
+  border-bottom: 1px solid var(--border);
+}
 fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
-legend { padding: 0; margin-bottom: 5px; }
+legend { padding: 0; margin-bottom: 6px; }
 .duration-input {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
@@ -142,7 +145,7 @@ legend { padding: 0; margin-bottom: 5px; }
   font-weight: 750;
 }
 .duration-input button:hover { background: #d7d7d7; }
-.presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.presets { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
 .presets button {
   padding: 2px 8px;
   border: 1px solid transparent;
@@ -160,7 +163,7 @@ legend { padding: 0; margin-bottom: 5px; }
 }
 .notice { margin: 7px 0 0; color: var(--notice); font-size: 11px; }
 
-.preferences { display: grid; gap: 3px; }
+.preferences { display: grid; gap: 4px; padding-block: 8px; }
 .preferences label {
   display: flex;
   align-items: center;
