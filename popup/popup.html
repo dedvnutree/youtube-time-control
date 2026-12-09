@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube Time Control</title>
+  <link rel="stylesheet" href="popup.css">
+  <script defer src="../format-time.js"></script>
+  <script defer src="popup.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="../icons/icon-48.png" width="32" height="32" alt="">
+      <h1>YouTube Time Control</h1>
+      <span class="activity" id="activity">Idle</span>
+    </header>
+
+    <section class="summary" aria-label="Playback limit">
+      <div class="summary-line">
+        <time id="display-watched-time">0m 00s</time>
+        <span id="display-window-label">Past 24 hours</span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="Watch limit used"></progress>
+      <div class="summary-line">
+        <span id="current-limit">1 hr limit</span>
+        <span id="remaining">1 hr left</span>
+      </div>
+      <p class="notice" id="unlock-message" hidden></p>
+    </section>
+
+    <section class="settings-card" aria-label="Settings">
+      <form data-setting="limitMinutes">
+        <fieldset>
+          <legend>Watch limit</legend>
+          <div class="duration-input">
+            <label><input id="input-hours" name="hours" type="number" min="0" max="23" required> hr</label>
+            <label><input id="input-minutes" name="minutes" type="number" min="0" max="59" required> min</label>
+            <button type="submit" id="btn-save-limit">Save</button>
+          </div>
+          <div class="presets" role="group" aria-label="Watch limit presets">
+            <button type="button" data-minutes="30">30m</button>
+            <button type="button" data-minutes="60">1h</button>
+            <button type="button" data-minutes="90">1.5h</button>
+            <button type="button" data-minutes="120">2h</button>
+            <button type="button" data-minutes="180">3h</button>
+          </div>
+        </fieldset>
+      </form>
+
+      <form data-setting="trackingWindowMinutes">
+        <fieldset>
+          <legend>Tracking window</legend>
+          <div class="duration-input">
+            <label><input id="input-window-hours" name="hours" type="number" min="0" max="720" required> hr</label>
+            <label><input id="input-window-minutes" name="minutes" type="number" min="0" max="59" required> min</label>
+            <button type="submit" id="btn-save-window">Save</button>
+          </div>
+          <div class="presets" role="group" aria-label="Tracking window presets">
+            <button type="button" data-minutes="15">15m</button>
+            <button type="button" data-minutes="60">1h</button>
+            <button type="button" data-minutes="240">4h</button>
+            <button type="button" data-minutes="1440">24h</button>
+            <button type="button" data-minutes="2880">48h</button>
+            <button type="button" data-minutes="10080">7d</button>
+          </div>
+          <p class="notice" id="window-warning" role="status" hidden>
+            The watch limit is longer than the tracking window, so blocking won’t trigger.
+          </p>
+        </fieldset>
+      </form>
+
+      <div class="preferences">
+        <label><span>Track YouTube Music</span><input id="toggle-music" type="checkbox" role="switch" data-setting="trackMusic"></label>
+        <label><span>Block playback at the limit</span><input id="toggle-block" type="checkbox" role="switch" data-setting="blockEnabled"></label>
+        <label><span>Show time left on the toolbar</span><input id="toggle-badge" type="checkbox" role="switch" data-setting="showBadge"></label>
+      </div>
+    </section>
+
+    <section class="statistics" aria-labelledby="stats-title">
+      <h2 id="stats-title">Playback statistics</h2>
+      <dl>
+        <div><dt>Today</dt><dd id="stat-day">0m 00s</dd></div>
+        <div><dt>This week</dt><dd id="stat-week">0m 00s</dd></div>
+        <div><dt>This month</dt><dd id="stat-month">0m 00s</dd></div>
+        <div><dt>This year</dt><dd id="stat-year">0m 00s</dd></div>
+      </dl>
+    </section>
+
+    <footer>
+      <span id="feedback" role="status"></span>
+      <button type="button" id="reset-history">Clear history</button>
+    </footer>
+  </main>
+</body>
+</html>

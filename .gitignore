@@ -1,0 +1,9 @@
+# OS metadata
+.DS_Store
+.AppleDouble
+._*
+Thumbs.db
+
+# Local Chrome packages and signing keys
+*.crx
+*.pem
